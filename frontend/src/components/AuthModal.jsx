@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { X } from "lucide-react";
 import { apiLogin, apiRegister } from "../api";
 
 export default function AuthModal({ isOpen, onClose, onSuccess }) {
@@ -57,17 +58,21 @@ export default function AuthModal({ isOpen, onClose, onSuccess }) {
   return (
     <div className="auth-modal-overlay" onClick={onClose}>
       <div className="auth-modal-card" onClick={(e) => e.stopPropagation()}>
-        <button className="auth-close-btn" onClick={onClose} aria-label="Close modal">
-          ×
+        <button
+          className="auth-close-btn"
+          onClick={onClose}
+          aria-label="Close modal"
+        >
+          <X size={15} />
         </button>
 
         <div className="auth-header">
-          <div className="auth-badge">DEBATE AI ACCOUNT</div>
-          <h2>{isSignUp ? "Create an account" : "Welcome back"}</h2>
+          <div className="bracket-badge small">DEBATE AI · ACCOUNT</div>
+          <h2>{isSignUp ? "Create an account" : "Sign in to workspace"}</h2>
           <p>
             {isSignUp
-              ? "Save all your model debates and personal chat history permanently."
-              : "Sign in to access your saved comparisons across all devices."}
+              ? "Persist your model benchmarks and comparison threads across sessions."
+              : "Access your saved benchmarks and pinned evaluations."}
           </p>
         </div>
 
@@ -99,7 +104,7 @@ export default function AuthModal({ isOpen, onClose, onSuccess }) {
               id="auth-username"
               type="text"
               autoFocus
-              placeholder={isSignUp ? "e.g. alex_coder" : "Your username or email"}
+              placeholder={isSignUp ? "alex_dev" : "Username or email"}
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               disabled={loading}
@@ -113,7 +118,7 @@ export default function AuthModal({ isOpen, onClose, onSuccess }) {
               <input
                 id="auth-email"
                 type="email"
-                placeholder="alex@example.com"
+                placeholder="alex@company.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 disabled={loading}
@@ -127,7 +132,7 @@ export default function AuthModal({ isOpen, onClose, onSuccess }) {
             <input
               id="auth-password"
               type="password"
-              placeholder={isSignUp ? "At least 6 characters" : "••••••••"}
+              placeholder={isSignUp ? "Minimum 6 characters" : "••••••••"}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               disabled={loading}
@@ -140,13 +145,11 @@ export default function AuthModal({ isOpen, onClose, onSuccess }) {
             className="auth-submit-btn"
             disabled={loading}
           >
-            {loading ? (
-              <span className="auth-spinner-label">Please wait…</span>
-            ) : isSignUp ? (
-              "Create Account"
-            ) : (
-              "Sign In"
-            )}
+            {loading
+              ? "AUTHENTICATING…"
+              : isSignUp
+                ? "CREATE ACCOUNT"
+                : "SIGN IN"}
           </button>
         </form>
 
@@ -164,13 +167,13 @@ export default function AuthModal({ isOpen, onClose, onSuccess }) {
             </span>
           ) : (
             <span>
-              Don't have an account yet?{" "}
+              Need an account?{" "}
               <button
                 type="button"
                 className="auth-link-btn"
                 onClick={() => switchMode(true)}
               >
-                Sign Up
+                Create one
               </button>
             </span>
           )}

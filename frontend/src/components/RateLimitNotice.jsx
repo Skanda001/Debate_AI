@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Clock, CheckCircle2 } from "lucide-react";
 
 function formatWait(seconds) {
   if (seconds <= 0) return "now";
@@ -33,7 +34,8 @@ export default function RateLimitNotice({ retryAfter }) {
   if (left <= 0) {
     return (
       <div className="rate-limit-notice ready">
-        ✅ Limit reset — you can try again now.
+        <CheckCircle2 size={14} />
+        <span>Rate limit reset — ready for next prompt.</span>
       </div>
     );
   }
@@ -42,8 +44,11 @@ export default function RateLimitNotice({ retryAfter }) {
 
   return (
     <div className="rate-limit-notice">
-      🚫 <strong>Daily limit reached.</strong> Try again in{" "}
-      <strong>{formatWait(left)}</strong> (around {resetsAt}).
+      <Clock size={14} />
+      <span>
+        <strong>Rate limit reached.</strong> Retry in{" "}
+        <strong>{formatWait(left)}</strong> (approx. {resetsAt}).
+      </span>
     </div>
   );
 }
