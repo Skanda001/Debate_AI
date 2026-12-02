@@ -14,9 +14,9 @@
   --border-focus: #111111;
 
   --text: #111111;
-  --text-secondary: #3f3f46;
-  --text-tertiary: #666664;
-  --muted: #8a8a84;
+  --text-secondary: #323238;
+  --text-tertiary: #5a5a58;
+  --muted: #787872;
 
   --ink: #111111;
   --ink-text: #ffffff;
@@ -69,10 +69,10 @@
   --border-strong: #3b3b42;
   --border-focus: #f4f4f5;
 
-  --text: #f4f4f5;
-  --text-secondary: #d4d4d8;
-  --text-tertiary: #a1a1aa;
-  --muted: #71717a;
+  --text: #fafafa;
+  --text-secondary: #e8e8ec;
+  --text-tertiary: #c4c4ce;
+  --muted: #9a9aa6;
 
   --ink: #f4f4f5;
   --ink-text: #0c0c0d;
@@ -593,6 +593,28 @@ textarea {
   color: var(--text);
   background: var(--panel-hover);
 }
+.sidebar-logout-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  background: var(--panel-soft);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.12s ease;
+}
+.sidebar-logout-btn:hover {
+  color: var(--error);
+  border-color: var(--error-border);
+  background: var(--error-soft);
+}
 
 /* ==========================================================================
    TOPBAR
@@ -763,6 +785,19 @@ textarea {
   background: var(--ink);
   color: var(--ink-text);
   border-color: var(--ink);
+}
+.logout-ghost-btn {
+  background: var(--panel-soft);
+  border-color: var(--border-strong);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+}
+.logout-ghost-btn:hover {
+  background: var(--error-soft);
+  color: var(--error);
+  border-color: var(--error-border);
 }
 
 /* ==========================================================================

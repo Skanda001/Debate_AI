@@ -253,12 +253,14 @@ function Sidebar({
                   </div>
                 </div>
                 <button
-                  className="sidebar-action-btn"
+                  type="button"
+                  className="sidebar-logout-btn"
                   onClick={onLogout}
                   title="Log out"
                   aria-label="Log out"
                 >
-                  <LogOut size={13} />
+                  <LogOut size={12} />
+                  <span>LOG OUT</span>
                 </button>
               </>
             ) : (

@@ -13,6 +13,7 @@ import {
   ArrowRight,
   Square,
   X,
+  LogOut,
 } from "lucide-react";
 import "./App.css";
 import ResponseCard from "./components/ResponseCard";
@@ -553,7 +554,16 @@ function App() {
             >
               <Keyboard size={14} />
             </button>
-            {!currentUser && (
+            {currentUser ? (
+              <button
+                className="ghost-btn logout-ghost-btn"
+                onClick={handleLogout}
+                title={`Signed in as ${currentUser.username} — Log out`}
+              >
+                <LogOut size={12} />
+                <span>LOG OUT</span>
+              </button>
+            ) : (
               <button
                 className="ghost-btn auth-ghost-btn"
                 onClick={() => setShowAuthModal(true)}
