@@ -653,24 +653,6 @@ function App() {
                     Compare latency, inspect formatting, and review an
                     independent arbiter&apos;s rubric score.
                   </p>
-                  <div className="hero-actions">
-                    <button
-                      type="button"
-                      className="hero-primary-btn"
-                      onClick={() => taRef.current?.focus()}
-                    >
-                      <span>START BENCHMARK</span>
-                      <ArrowRight size={14} />
-                    </button>
-                    <button
-                      type="button"
-                      className="hero-secondary-btn"
-                      onClick={() => setShowShortcuts(true)}
-                    >
-                      <span>SHORTCUTS</span>
-                      <kbd className="shortcut-key">?</kbd>
-                    </button>
-                  </div>
 
                   <HalftoneDebateGraphic />
                 </div>
