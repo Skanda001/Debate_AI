@@ -445,6 +445,20 @@ function App() {
     toast.success("Entry deleted.");
   };
 
+  const handleDeleteThread = async (ids, e) => {
+    e.stopPropagation();
+    const orderedIds = [...ids].reverse();
+    for (const id of orderedIds) {
+      await deleteQuestion(id);
+    }
+    const savedId = localStorage.getItem("debate_ai_active_id");
+    if (ids.some((id) => String(id) === String(savedId))) {
+      newComparison();
+    }
+    loadHistory();
+    toast.success("Comparison thread deleted.");
+  };
+
   const handleClear = async () => {
     await clearHistory();
     newComparison();
@@ -455,6 +469,19 @@ function App() {
   const handlePin = async (id, e) => {
     e.stopPropagation();
     await togglePin(id);
+    loadHistory();
+  };
+
+  const handlePinThread = async (turns, e) => {
+    e.stopPropagation();
+    const anyPinned = turns.some((t) => t.is_pinned);
+    if (anyPinned) {
+      for (const t of turns) {
+        if (t.is_pinned) await togglePin(t.id);
+      }
+    } else if (turns[0]) {
+      await togglePin(turns[0].id);
+    }
     loadHistory();
   };
 
@@ -510,8 +537,10 @@ function App() {
         onOpenAuth={() => setShowAuthModal(true)}
         onOpen={openFromHistory}
         onDelete={handleDelete}
+        onDeleteThread={handleDeleteThread}
         onClear={handleClear}
         onPin={handlePin}
+        onPinThread={handlePinThread}
         onNew={newComparison}
         onLogout={handleLogout}
         isOpen={sidebarOpen}
